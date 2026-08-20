@@ -1,0 +1,2140 @@
+<html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arif Delivery Service — Fast & Reliable Delivery Across Karachi</title>
+<meta name="description" content="Fast and reliable motorbike delivery service across DHA, Clifton and all of Karachi. Restaurant, home chef, coffee, dessert & gift delivery available 24/7.">
+<meta name="keywords" content="delivery service Karachi, food delivery, Clifton delivery, DHA delivery, bike delivery, restaurant delivery">
+<meta name="author" content="Arif Hussain">
+
+<!-- Google Fonts: Sora for headlines, Plus Jakarta Sans for body -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  :root {
+    --bg: #07070c;
+    --bg-2: #0c0c14;
+    --bg-3: #14141f;
+    --red: #ff2e4d;
+    --red-bright: #ff4d6d;
+    --red-deep: #c8203a;
+    --green: #00e676;
+    --green-deep: #00c853;
+    --gold: #ffb547;
+    --text: #ffffff;
+    --text-muted: #9ca3af;
+    --text-dim: #6b7280;
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.14);
+    --glass: rgba(255,255,255,0.03);
+  }
+
+  * { -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,h2,h3,h4,.font-display { font-family: 'Sora', sans-serif; }
+
+  /* ===== Background ambient layers ===== */
+  .ambient-bg {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(900px 600px at 85% -5%, rgba(255,46,77,0.18), transparent 60%),
+      radial-gradient(700px 500px at 5% 30%, rgba(255,46,77,0.08), transparent 60%),
+      radial-gradient(800px 600px at 50% 110%, rgba(0,230,118,0.07), transparent 60%),
+      var(--bg);
+  }
+  .grid-overlay {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.5;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 30%, transparent 80%);
+  }
+
+  /* ===== Navbar ===== */
+  .nav-blur { background: rgba(7,7,12,0.7); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); }
+  .nav-link { position: relative; color: var(--text-muted); transition: color .25s; }
+  .nav-link:hover { color: #fff; }
+  .nav-link::after {
+    content: ''; position: absolute; left: 0; bottom: -6px; height: 2px; width: 0;
+    background: linear-gradient(90deg, var(--red), var(--red-bright)); transition: width .3s ease;
+  }
+  .nav-link:hover::after { width: 100%; }
+
+  /* ===== Buttons ===== */
+  .btn-primary {
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+    color: #fff; box-shadow: 0 10px 30px -8px rgba(255,46,77,0.55), inset 0 1px 0 rgba(255,255,255,0.2);
+    transition: all .3s cubic-bezier(.2,.8,.2,1);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -8px rgba(255,46,77,0.7), inset 0 1px 0 rgba(255,255,255,0.3); }
+  .btn-ghost {
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border-strong); color: #fff;
+    transition: all .3s ease;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.25); transform: translateY(-2px); }
+  .btn-green {
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-deep) 100%);
+    color: #062b14; box-shadow: 0 10px 30px -8px rgba(0,230,118,0.5), inset 0 1px 0 rgba(255,255,255,0.3);
+    transition: all .3s ease;
+  }
+  .btn-green:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -8px rgba(0,230,118,0.7); }
+
+  /* ===== Hero animations ===== */
+  @keyframes roadDash { to { stroke-dashoffset: -1000; } }
+  .road-line { stroke-dasharray: 40 30; animation: roadDash 18s linear infinite; }
+  @keyframes roadDashFast { to { stroke-dashoffset: -500; } }
+  .road-line-fast { stroke-dasharray: 20 25; animation: roadDashFast 6s linear infinite; }
+
+  @keyframes riderRide {
+    0% { transform: translateX(-15vw) translateY(0); }
+    25% { transform: translateX(20vw) translateY(-8px); }
+    50% { transform: translateX(55vw) translateY(0); }
+    75% { transform: translateX(85vw) translateY(-6px); }
+    100% { transform: translateX(120vw) translateY(0); }
+  }
+  .rider-wrap { animation: riderRide 16s linear infinite; will-change: transform; }
+
+  @keyframes wheelSpin { to { transform: rotate(360deg); } }
+  .wheel { transform-origin: center; animation: wheelSpin .6s linear infinite; }
+
+  @keyframes exhaustPuff {
+    0% { opacity: 0; transform: translate(0,0) scale(0.4); }
+    30% { opacity: 0.5; }
+    100% { opacity: 0; transform: translate(-30px, -10px) scale(1.4); }
+  }
+  .puff { animation: exhaustPuff 1.2s ease-out infinite; }
+  .puff-2 { animation-delay: .4s; }
+  .puff-3 { animation-delay: .8s; }
+
+  @keyframes pinDrop {
+    0% { transform: translateY(-20px) scale(0.6); opacity: 0; }
+    60% { transform: translateY(4px) scale(1.1); opacity: 1; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+  }
+  .map-pin { animation: pinDrop .8s cubic-bezier(.2,.8,.2,1) both; }
+
+  @keyframes ping {
+    0% { transform: scale(1); opacity: 0.7; }
+    100% { transform: scale(2.6); opacity: 0; }
+  }
+  .ping-ring { transform-origin: center; animation: ping 2.4s cubic-bezier(0,0,.2,1) infinite; }
+
+  @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  .float-soft { animation: floatY 4s ease-in-out infinite; }
+
+  @keyframes pulseGlow {
+    0%,100% { box-shadow: 0 0 0 0 rgba(0,230,118,0.6); }
+    50% { box-shadow: 0 0 0 12px rgba(0,230,118,0); }
+  }
+  .live-dot { animation: pulseGlow 2s infinite; }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .shimmer-text {
+    background: linear-gradient(90deg, #fff 0%, #fff 35%, var(--red-bright) 50%, #fff 65%, #fff 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: shimmer 5s linear infinite;
+  }
+
+  /* Light streak on hero */
+  @keyframes streakMove {
+    0% { transform: translateX(-100%) skewX(-20deg); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateX(120vw) skewX(-20deg); opacity: 0; }
+  }
+  .light-streak { animation: streakMove 6s ease-in-out infinite; }
+  .light-streak-2 { animation-delay: 3s; animation-duration: 7s; }
+
+  /* ===== Cards ===== */
+  .glass-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+    border: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+    transition: all .4s cubic-bezier(.2,.8,.2,1);
+  }
+  .glass-card:hover {
+    border-color: rgba(255,46,77,0.5);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px -20px rgba(255,46,77,0.35), 0 0 0 1px rgba(255,46,77,0.2);
+  }
+  .glass-card::before {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(400px circle at var(--mx,50%) var(--my,50%), rgba(255,46,77,0.15), transparent 40%);
+    opacity: 0; transition: opacity .4s;
+  }
+  .glass-card:hover::before { opacity: 1; }
+
+  /* ===== Section reveal ===== */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+  .reveal-delay-4 { transition-delay: .4s; }
+  .reveal-delay-5 { transition-delay: .5s; }
+
+  /* ===== How it works connecting path ===== */
+  @keyframes bikeTravel {
+    0% { left: 8%; }
+    100% { left: 88%; }
+  }
+  .travel-bike { animation: bikeTravel 8s ease-in-out infinite alternate; }
+
+  @keyframes dashFlow { to { stroke-dashoffset: -200; } }
+  .flow-path { stroke-dasharray: 8 8; animation: dashFlow 3s linear infinite; }
+
+  /* ===== Clock ===== */
+  @keyframes clockTick { to { transform: rotate(360deg); } }
+  .clock-hand-h { transform-origin: 50% 50%; animation: clockTick 60s steps(60) infinite; }
+  .clock-hand-m { transform-origin: 50% 50%; animation: clockTick 3600s linear infinite; }
+  .clock-hand-s { transform-origin: 50% 50%; animation: clockTick 6s steps(6) infinite; }
+
+  /* ===== Floating WhatsApp ===== */
+  .float-wa {
+    position: fixed; bottom: 22px; right: 22px; z-index: 60;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    box-shadow: 0 12px 30px -8px rgba(37,211,102,0.6), 0 0 0 0 rgba(37,211,102,0.4);
+    animation: waPulse 2.5s infinite;
+  }
+  @keyframes waPulse {
+    0%,100% { box-shadow: 0 12px 30px -8px rgba(37,211,102,0.6), 0 0 0 0 rgba(37,211,102,0.5); }
+    50% { box-shadow: 0 12px 30px -8px rgba(37,211,102,0.6), 0 0 0 18px rgba(37,211,102,0); }
+  }
+
+  /* ===== Mobile menu ===== */
+  .mobile-menu { transform: translateX(100%); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+  .mobile-menu.open { transform: translateX(0); }
+
+  /* ===== Marquee ===== */
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee-track { animation: marquee 30s linear infinite; }
+
+  /* ===== Form ===== */
+  .field {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    color: #fff;
+    transition: all .25s;
+  }
+  .field::placeholder { color: var(--text-dim); }
+  .field:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 4px rgba(255,46,77,0.12); background: rgba(255,255,255,0.06); }
+  select.field option { background: #0c0c14; color: #fff; }
+
+  /* ===== Toast ===== */
+  .toast { transform: translateY(120%); opacity: 0; transition: all .5s cubic-bezier(.2,.8,.2,1); }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ===== Map background ===== */
+  .map-bg {
+    background:
+      radial-gradient(circle at 30% 40%, rgba(255,46,77,0.12), transparent 40%),
+      radial-gradient(circle at 70% 60%, rgba(0,230,118,0.08), transparent 40%),
+      linear-gradient(180deg, #0a0a12, #07070c);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--red), var(--red-deep)); border-radius: 10px; }
+
+  /* Section heading kicker */
+  .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px;
+    background: rgba(255,46,77,0.08); border: 1px solid rgba(255,46,77,0.25);
+    color: var(--red-bright); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+
+  /* Hero glow blob */
+  .glow-blob { filter: blur(60px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
+
+  /* Counter */
+  .counter { font-variant-numeric: tabular-nums; }
+
+  /* Step circle */
+  .step-circle {
+    background: linear-gradient(135deg, rgba(255,46,77,0.15), rgba(255,46,77,0.03));
+    border: 1px solid rgba(255,46,77,0.3);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 10px 30px -10px rgba(255,46,77,0.3);
+  }
+
+  /* Testimonial card */
+  .testimonial-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+    border: 1px solid var(--border);
+    transition: all .4s;
+  }
+  .testimonial-card:hover { border-color: rgba(255,255,255,0.18); transform: translateY(-4px); }
+
+  /* Decorative corner */
+  .corner-deco::before, .corner-deco::after {
+    content: ''; position: absolute; width: 22px; height: 22px;
+    border-color: rgba(255,46,77,0.4); border-style: solid; border-width: 0;
+  }
+  .corner-deco::before { top: 12px; left: 12px; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 8px; }
+  .corner-deco::after { bottom: 12px; right: 12px; border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: 8px; }
+
+  /* ===== Zones & Charges: Zone Card ===== */
+  .zone-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+    border: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+    transition: all .4s cubic-bezier(.2,.8,.2,1);
+    position: relative;
+    overflow: hidden;
+  }
+  .zone-card:hover {
+    border-color: rgba(255,46,77,0.5);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px -20px rgba(255,46,77,0.35), 0 0 0 1px rgba(255,46,77,0.2);
+  }
+  .zone-card .price-num {
+    font-family: 'Sora', sans-serif;
+    font-weight: 800;
+    background: linear-gradient(180deg, #fff 0%, #ffd1d8 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-shadow: 0 0 30px rgba(255,46,77,0.3);
+  }
+  .zone-badge {
+    background: linear-gradient(135deg, rgba(255,46,77,0.2), rgba(255,46,77,0.05));
+    border: 1px solid rgba(255,46,77,0.4);
+    color: #fff;
+  }
+  .areas-list {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .5s cubic-bezier(.2,.8,.2,1), opacity .3s ease;
+    opacity: 0;
+  }
+  .zone-card.expanded .areas-list {
+    max-height: 800px;
+    opacity: 1;
+  }
+  .zone-card.expanded .toggle-areas .chevron {
+    transform: rotate(180deg);
+  }
+  .chevron { transition: transform .3s ease; }
+
+  @keyframes zoneBikeTravel {
+    0% { offset-distance: 0%; }
+    100% { offset-distance: 100%; }
+  }
+  .zone-bike {
+    offset-path: path('M 0 50 Q 150 0, 300 50 T 600 50 T 900 50 T 1200 50');
+    animation: zoneBikeTravel 6s linear infinite;
+  }
+  @keyframes zoneBikeFallback {
+    0% { left: 0%; top: 0; transform: translateY(0); }
+    25% { transform: translateY(-10px); }
+    50% { transform: translateY(0); }
+    75% { transform: translateY(-6px); }
+    100% { left: 100%; transform: translateY(0); }
+  }
+
+  .area-pill {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: all .25s ease;
+  }
+  .area-pill:hover {
+    background: rgba(255,46,77,0.08);
+    border-color: rgba(255,46,77,0.3);
+    color: #fff;
+  }
+
+  .out-radius-card {
+    background: linear-gradient(135deg, rgba(0,230,118,0.06), rgba(255,46,77,0.04));
+    border: 1px solid rgba(0,230,118,0.25);
+  }
+</style>
+</head>
+<body class="relative">
+
+<!-- Ambient background -->
+<div class="ambient-bg"></div>
+<div class="grid-overlay"></div>
+
+<!-- ====== NAVBAR ====== -->
+<header id="navbar" class="nav-blur fixed top-0 left-0 right-0 z-50 transition-transform duration-300">
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+    <a href="#home" class="flex items-center gap-3 group">
+      <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-[#ff2e4d] to-[#c8203a] flex items-center justify-center shadow-lg shadow-red-500/30 group-hover:scale-105 transition-transform overflow-hidden">
+        <!-- Custom Delivery Bike Logo -->
+        <svg viewBox="0 0 48 48" class="w-7 h-7">
+          <!-- Clock circle background -->
+          <circle cx="24" cy="24" r="22" fill="none"/>
+          <!-- Clock hands -->
+          <line x1="24" y1="24" x2="24" y2="14" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="24" y1="24" x2="30" y2="24" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="24" cy="24" r="1.5" fill="#fff"/>
+          <!-- Delivery text arc or simple text -->
+          <text x="24" y="40" text-anchor="middle" font-family="Sora" font-size="4" font-weight="800" fill="#fff" letter-spacing="0.5">DELIVERY</text>
+          <!-- Bike silhouette overlay -->
+          <g transform="translate(8, 12) scale(0.65)">
+            <!-- Rider body -->
+            <path d="M 16 10 L 24 10 L 26 20 L 14 20 Z" fill="#fff" opacity="0.9"/>
+            <!-- Helmet -->
+            <circle cx="20" cy="6" r="5" fill="#fff"/>
+            <path d="M 15 6 Q 20 1, 25 6 L 25 8 L 15 8 Z" fill="#ff2e4d"/>
+            <!-- Bike frame -->
+            <path d="M 8 24 L 16 24 L 18 20 M 16 24 L 24 24 L 28 20 L 32 24" stroke="#fff" stroke-width="1.5" fill="none"/>
+            <!-- Wheels -->
+            <circle cx="10" cy="26" r="4" fill="none" stroke="#fff" stroke-width="1.5"/>
+            <circle cx="30" cy="26" r="4" fill="none" stroke="#fff" stroke-width="1.5"/>
+            <!-- Delivery box -->
+            <rect x="22" y="10" width="8" height="8" fill="#fff" stroke="#ff2e4d" stroke-width="0.5"/>
+          </g>
+          <!-- Red location pins -->
+          <circle cx="40" cy="10" r="2.5" fill="#00e676"/>
+          <circle cx="8" cy="40" r="2" fill="#00e676" opacity="0.7"/>
+        </svg>
+        <span class="absolute -top-1 -right-1 w-3 h-3 bg-[#00e676] rounded-full border-2 border-[#07070c] live-dot"></span>
+      </div>
+      <div class="leading-tight">
+        <div class="font-display font-extrabold text-base sm:text-lg tracking-tight">Arif Delivery</div>
+        <div class="text-[10px] sm:text-[11px] text-gray-400 -mt-0.5 tracking-[0.18em] uppercase">Karachi • 24/7</div>
+      </div>
+    </a>
+
+    <ul class="hidden lg:flex items-center gap-7 text-sm font-medium">
+      <li><a href="#home" class="nav-link">Home</a></li>
+      <li><a href="#services" class="nav-link">Services</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#how" class="nav-link">How It Works</a></li>
+      <li><a href="#zones" class="nav-link text-[#ff2e4d] font-semibold">Zones & Charges</a></li>
+      <li><a href="#area" class="nav-link">Service Area</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+
+    <div class="hidden lg:flex items-center gap-3">
+      <a href="tel:+923007029197" class="flex items-center gap-2 text-sm font-semibold text-white hover:text-[#00e676] transition-colors">
+        <i data-lucide="phone" class="w-4 h-4"></i>
+        +92 300 7029197
+      </a>
+      <a href="https://wa.me/923007029197" target="_blank" rel="noopener" class="btn-green px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2">
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        WhatsApp
+      </a>
+    </div>
+
+    <button id="menuBtn" aria-label="Open menu" class="lg:hidden w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center">
+      <i data-lucide="menu" class="w-5 h-5"></i>
+    </button>
+  </nav>
+</header>
+
+<!-- Mobile menu -->
+<aside id="mobileMenu" class="mobile-menu fixed inset-0 z-[60] lg:hidden">
+  <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" id="menuBackdrop"></div>
+  <div class="absolute right-0 top-0 bottom-0 w-[78%] max-w-sm bg-[#0c0c14] border-l border-white/10 p-6 flex flex-col">
+    <div class="flex items-center justify-between mb-8">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-[#ff2e4d] to-[#c8203a] flex items-center justify-center">
+          <i data-lucide="bike" class="w-5 h-5 text-white"></i>
+        </div>
+        <span class="font-display font-bold">Arif Delivery</span>
+      </div>
+      <button id="closeMenu" aria-label="Close menu" class="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <nav class="flex flex-col gap-1 text-base">
+      <a href="#home" class="mobile-link py-3 border-b border-white/5 text-gray-300 hover:text-white flex items-center gap-3"><i data-lucide="home" class="w-4 h-4 text-[#ff2e4d]"></i> Home</a>
+      <a href="#services" class="mobile-link py-3 border-b border-white/5 text-gray-300 hover:text-white flex items-center gap-3"><i data-lucide="package" class="w-4 h-4 text-[#ff2e4d]"></i> Services</a>
+      <a href="#about" class="mobile-link py-3 border-b border-white/5 text-gray-300 hover:text-white flex items-center gap-3"><i data-lucide="info" class="w-4 h-4 text-[#ff2e4d]"></i> About</a>
+      <a href="#how" class="mobile-link py-3 border-b border-white/5 text-gray-300 hover:text-white flex items-center gap-3"><i data-lucide="route" class="w-4 h-4 text-[#ff2e4d]"></i> How It Works</a>
+      <a href="#zones" class="mobile-link py-3 border-b border-white/5 text-[#ff2e4d] font-semibold flex items-center gap-3"><i data-lucide="map" class="w-4 h-4 text-[#ff2e4d]"></i> Zones & Charges</a>
+      <a href="#area" class="mobile-link py-3 border-b border-white/5 text-gray-300 hover:text-white flex items-center gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-[#ff2e4d]"></i> Service Area</a>
+      <a href="#contact" class="mobile-link py-3 border-b border-white/5 text-gray-300 hover:text-white flex items-center gap-3"><i data-lucide="phone" class="w-4 h-4 text-[#ff2e4d]"></i> Contact</a>
+    </nav>
+    <div class="mt-auto space-y-3 pt-6">
+      <a href="tel:+923007029197" class="btn-ghost w-full px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2">
+        <i data-lucide="phone" class="w-4 h-4"></i> +92 300 7029197
+      </a>
+      <a href="https://wa.me/923007029197" target="_blank" rel="noopener" class="btn-green w-full px-4 py-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
+        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp Us
+      </a>
+    </div>
+  </div>
+</aside>
+
+<!-- ====== HERO ====== -->
+<section id="home" class="relative min-h-screen flex items-center pt-24 pb-12 overflow-hidden">
+  <!-- Decorative background SVG -->
+  <svg class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none" viewBox="0 0 1440 900" fill="none">
+    <!-- Road lines -->
+    <line x1="0" y1="700" x2="1440" y2="700" stroke="rgba(255,46,77,0.15)" stroke-width="2"/>
+    <line x1="0" y1="780" x2="1440" y2="780" stroke="rgba(255,46,77,0.08)" stroke-width="1"/>
+    <line x1="0" y1="830" x2="1440" y2="830" stroke="rgba(255,46,77,0.05)" stroke-width="1"/>
+    <!-- Animated road dashes -->
+    <line x1="0" y1="700" x2="1440" y2="700" stroke="rgba(255,46,77,0.4)" stroke-width="3" class="road-line"/>
+    <line x1="0" y1="780" x2="1440" y2="780" stroke="rgba(255,255,255,0.15)" stroke-width="2" class="road-line-fast"/>
+    <!-- Curved route -->
+    <path d="M-100 500 Q 400 400, 700 500 T 1500 480" stroke="rgba(255,46,77,0.18)" stroke-width="2" fill="none" stroke-dasharray="6 8"/>
+    <path d="M-100 540 Q 400 440, 700 540 T 1500 520" stroke="rgba(255,255,255,0.06)" stroke-width="1" fill="none"/>
+  </svg>
+
+  <!-- Light streaks -->
+  <div class="absolute top-1/3 left-0 right-0 h-px overflow-hidden pointer-events-none">
+    <div class="light-streak h-px w-40 bg-gradient-to-r from-transparent via-[#ff2e4d] to-transparent"></div>
+  </div>
+  <div class="absolute top-2/3 left-0 right-0 h-px overflow-hidden pointer-events-none">
+    <div class="light-streak light-streak-2 h-px w-56 bg-gradient-to-r from-transparent via-white to-transparent"></div>
+  </div>
+
+  <!-- Floating map pins (decorative) -->
+  <div class="absolute top-32 left-[12%] hidden md:block float-soft">
+    <div class="relative">
+      <span class="absolute inset-0 ping-ring rounded-full bg-[#ff2e4d]/30"></span>
+      <div class="relative w-3 h-3 bg-[#ff2e4d] rounded-full"></div>
+    </div>
+  </div>
+  <div class="absolute top-48 right-[15%] hidden md:block float-soft" style="animation-delay:1s">
+    <div class="relative">
+      <span class="absolute inset-0 ping-ring rounded-full bg-[#00e676]/30" style="animation-delay:1s"></span>
+      <div class="relative w-3 h-3 bg-[#00e676] rounded-full"></div>
+    </div>
+  </div>
+  <div class="absolute bottom-40 left-[20%] hidden md:block float-soft" style="animation-delay:2s">
+    <div class="relative">
+      <span class="absolute inset-0 ping-ring rounded-full bg-white/20"></span>
+      <div class="relative w-2.5 h-2.5 bg-white rounded-full"></div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+    <div class="grid lg:grid-cols-12 gap-10 items-center">
+      <!-- Text content -->
+      <div class="lg:col-span-7 reveal">
+        <div class="kicker mb-6">
+          <span class="w-2 h-2 rounded-full bg-[#00e676] live-dot"></span>
+          Open Now • Available 24 Hours
+        </div>
+        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-7xl leading-[1.05] tracking-tight">
+          Fast & Reliable<br>
+          <span class="shimmer-text">Delivery</span> Across<br>
+          <span class="text-[#ff2e4d]">Karachi</span>
+        </h1>
+        <p class="mt-6 text-base sm:text-lg text-gray-400 max-w-xl leading-relaxed">
+          Restaurant, Home Chef, Coffee Shop, Dessert Shop & Gift Delivery —
+          available <span class="text-white font-semibold">24/7</span> across DHA, Clifton and all of Karachi.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row gap-3">
+          <a href="#booking" class="btn-primary px-7 py-4 rounded-xl font-bold text-base flex items-center justify-center gap-2">
+            <i data-lucide="package-check" class="w-5 h-5"></i>
+            Book a Delivery
+          </a>
+          <a href="https://wa.me/923007029197" target="_blank" rel="noopener" class="btn-green px-7 py-4 rounded-xl font-bold text-base flex items-center justify-center gap-2">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            WhatsApp Us
+          </a>
+        </div>
+
+        <div class="mt-8 flex items-center gap-6 text-sm">
+          <a href="tel:+923007029197" class="flex items-center gap-2 text-gray-300 hover:text-white transition-colors">
+            <span class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
+              <i data-lucide="phone" class="w-4 h-4 text-[#ff2e4d]"></i>
+            </span>
+            <span>
+              <span class="block text-[11px] text-gray-500">Call us anytime</span>
+              <span class="font-semibold">+92 300 7029197</span>
+            </span>
+          </a>
+          <div class="hidden sm:flex items-center gap-2 text-gray-300">
+            <span class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
+              <i data-lucide="map-pin" class="w-4 h-4 text-[#ff2e4d]"></i>
+            </span>
+            <span>
+              <span class="block text-[11px] text-gray-500">Serving</span>
+              <span class="font-semibold">DHA • Clifton • Karachi</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero rider visual -->
+      <div class="lg:col-span-5 reveal reveal-delay-2">
+        <div class="relative aspect-square max-w-md mx-auto">
+          <!-- Glow blob -->
+          <div class="absolute inset-10 glow-blob bg-[#ff2e4d]/30 rounded-full"></div>
+          <div class="absolute inset-20 glow-blob bg-[#00e676]/10 rounded-full"></div>
+
+          <!-- Map background circle -->
+          <div class="absolute inset-6 rounded-full border border-white/5 overflow-hidden">
+            <svg viewBox="0 0 400 400" class="w-full h-full opacity-60">
+              <defs>
+                <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="400" height="400" fill="url(#mapGrid)"/>
+              <path d="M 50 200 Q 150 100, 200 200 T 350 250" stroke="rgba(255,46,77,0.3)" stroke-width="2" fill="none" stroke-dasharray="4 6"/>
+              <path d="M 100 350 Q 200 280, 300 320" stroke="rgba(255,255,255,0.1)" stroke-width="2" fill="none"/>
+              <circle cx="100" cy="180" r="6" fill="#ff2e4d"/>
+              <circle cx="100" cy="180" r="6" fill="#ff2e4d" opacity="0.4">
+                <animate attributeName="r" values="6;20;6" dur="2s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.4;0;0.4" dur="2s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="300" cy="240" r="6" fill="#00e676"/>
+              <circle cx="300" cy="240" r="6" fill="#00e676" opacity="0.4">
+                <animate attributeName="r" values="6;20;6" dur="2s" begin="1s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.4;0;0.4" dur="2s" begin="1s" repeatCount="indefinite"/>
+              </circle>
+            </svg>
+          </div>
+
+          <!-- Delivery rider SVG -->
+          <div class="absolute inset-0 flex items-center justify-center">
+            <svg viewBox="0 0 300 300" class="w-3/4 h-3/4">
+              <!-- Shadow -->
+              <ellipse cx="150" cy="240" rx="80" ry="10" fill="rgba(0,0,0,0.4)"/>
+
+              <!-- Exhaust puffs -->
+              <circle cx="60" cy="220" r="8" fill="rgba(255,255,255,0.15)" class="puff"/>
+              <circle cx="50" cy="218" r="6" fill="rgba(255,255,255,0.1)" class="puff puff-2"/>
+              <circle cx="42" cy="216" r="5" fill="rgba(255,255,255,0.08)" class="puff puff-3"/>
+
+              <!-- Delivery box (back) -->
+              <rect x="170" y="100" width="50" height="50" rx="4" fill="#0c0c14" stroke="#ff2e4d" stroke-width="2"/>
+              <rect x="178" y="108" width="34" height="6" fill="#ff2e4d"/>
+              <text x="195" y="138" text-anchor="middle" font-family="Sora" font-size="10" font-weight="700" fill="#fff">DELIVERY</text>
+
+              <!-- Bike body -->
+              <path d="M 80 200 L 120 200 L 130 180 L 100 180 Z" fill="#1a1a26" stroke="#ff2e4d" stroke-width="1.5"/>
+              <path d="M 130 180 L 170 180 L 170 200 L 130 200 Z" fill="#0c0c14" stroke="#ff2e4d" stroke-width="1.5"/>
+              <rect x="135" y="155" width="30" height="25" rx="2" fill="#1a1a26" stroke="#ff2e4d" stroke-width="1.5"/>
+
+              <!-- Wheels -->
+              <g transform="translate(90, 215)">
+                <circle cx="0" cy="0" r="28" fill="#0c0c14" stroke="#ff2e4d" stroke-width="2"/>
+                <g class="wheel">
+                  <circle cx="0" cy="0" r="20" fill="none" stroke="rgba(255,46,77,0.4)" stroke-width="1"/>
+                  <line x1="-20" y1="0" x2="20" y2="0" stroke="rgba(255,46,77,0.6)" stroke-width="2"/>
+                  <line x1="0" y1="-20" x2="0" y2="20" stroke="rgba(255,46,77,0.6)" stroke-width="2"/>
+                  <line x1="-14" y1="-14" x2="14" y2="14" stroke="rgba(255,46,77,0.4)" stroke-width="1.5"/>
+                  <line x1="-14" y1="14" x2="14" y2="-14" stroke="rgba(255,46,77,0.4)" stroke-width="1.5"/>
+                </g>
+                <circle cx="0" cy="0" r="5" fill="#ff2e4d"/>
+              </g>
+
+              <g transform="translate(190, 215)">
+                <circle cx="0" cy="0" r="28" fill="#0c0c14" stroke="#ff2e4d" stroke-width="2"/>
+                <g class="wheel">
+                  <circle cx="0" cy="0" r="20" fill="none" stroke="rgba(255,46,77,0.4)" stroke-width="1"/>
+                  <line x1="-20" y1="0" x2="20" y2="0" stroke="rgba(255,46,77,0.6)" stroke-width="2"/>
+                  <line x1="0" y1="-20" x2="0" y2="20" stroke="rgba(255,46,77,0.6)" stroke-width="2"/>
+                  <line x1="-14" y1="-14" x2="14" y2="14" stroke="rgba(255,46,77,0.4)" stroke-width="1.5"/>
+                  <line x1="-14" y1="14" x2="14" y2="-14" stroke="rgba(255,46,77,0.4)" stroke-width="1.5"/>
+                </g>
+                <circle cx="0" cy="0" r="5" fill="#ff2e4d"/>
+              </g>
+
+              <!-- Rider body -->
+              <!-- Legs -->
+              <path d="M 130 150 L 105 195 L 115 200 L 145 155 Z" fill="#0c0c14" stroke="#ff2e4d" stroke-width="1.5"/>
+              <path d="M 140 150 L 165 195 L 175 200 L 155 155 Z" fill="#1a1a26" stroke="#ff2e4d" stroke-width="1.5"/>
+
+              <!-- Torso (jacket) -->
+              <path d="M 115 110 L 165 110 L 170 155 L 120 155 Z" fill="#ff2e4d" stroke="#0c0c14" stroke-width="2"/>
+              <path d="M 115 110 L 165 110 L 167 130 L 113 130 Z" fill="#c8203a" stroke="#0c0c14" stroke-width="1"/>
+              <line x1="140" y1="110" x2="140" y2="155" stroke="#0c0c14" stroke-width="1.5"/>
+              <!-- Reflective stripe -->
+              <rect x="115" y="135" width="50" height="4" fill="rgba(255,255,255,0.7)"/>
+
+              <!-- Arms -->
+              <path d="M 120 115 L 95 155 L 105 160 L 125 120 Z" fill="#ff2e4d" stroke="#0c0c14" stroke-width="1.5"/>
+              <path d="M 160 115 L 185 155 L 180 162 L 155 120 Z" fill="#ff2e4d" stroke="#0c0c14" stroke-width="1.5"/>
+
+              <!-- Head + helmet -->
+              <circle cx="140" cy="90" r="22" fill="#0c0c14" stroke="#ff2e4d" stroke-width="2"/>
+              <path d="M 122 86 Q 140 70, 158 86 L 158 95 L 122 95 Z" fill="#ff2e4d"/>
+              <ellipse cx="140" cy="93" rx="14" ry="8" fill="rgba(255,255,255,0.2)"/>
+              <ellipse cx="140" cy="93" rx="10" ry="5" fill="rgba(255,255,255,0.15)"/>
+              <path d="M 118 95 L 162 95" stroke="#0c0c14" stroke-width="2"/>
+
+              <!-- Helmet visor shine -->
+              <path d="M 130 85 Q 140 80, 150 85" stroke="rgba(255,255,255,0.4)" stroke-width="1" fill="none"/>
+            </svg>
+          </div>
+
+          <!-- Status card -->
+          <div class="absolute bottom-4 left-2 sm:left-0 glass-card rounded-xl p-3 flex items-center gap-3 max-w-[200px]">
+            <div class="w-10 h-10 rounded-lg bg-[#00e676]/15 border border-[#00e676]/30 flex items-center justify-center">
+              <i data-lucide="zap" class="w-5 h-5 text-[#00e676]"></i>
+            </div>
+            <div>
+              <div class="text-[11px] text-gray-400 uppercase tracking-wider">Avg. delivery</div>
+              <div class="font-display font-bold text-lg">25-35 min</div>
+            </div>
+          </div>
+
+          <!-- Rating card -->
+          <div class="absolute top-4 right-2 sm:right-0 glass-card rounded-xl p-3 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-[#ffb547]/15 border border-[#ffb547]/30 flex items-center justify-center">
+              <i data-lucide="star" class="w-5 h-5 text-[#ffb547] fill-[#ffb547]"></i>
+            </div>
+            <div>
+              <div class="text-[11px] text-gray-400 uppercase tracking-wider">Rating</div>
+              <div class="font-display font-bold text-lg">4.9 / 5.0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marquee strip -->
+  <div class="absolute bottom-0 left-0 right-0 border-t border-white/5 bg-black/30 backdrop-blur-sm py-3 overflow-hidden">
+    <div class="marquee-track flex gap-8 whitespace-nowrap text-xs uppercase tracking-[0.2em] text-gray-500 font-medium">
+      <span class="flex items-center gap-3">🏍 Restaurant Delivery <span class="text-[#ff2e4d]">•</span></span>
+      <span class="flex items-center gap-3">👨‍🍳 Home Chef Delivery <span class="text-[#ff2e4d]">•</span></span>
+      <span class="flex items-center gap-3">☕ Coffee Shop Delivery <span class="text-[#ff2e4d]">•</span></span>
+      <span class="flex items-center gap-3">🍰 Dessert Shop Delivery <span class="text-[#ff2e4d]">•</span></span>
+      <span class="flex items-center gap-3">🎁 Gift Shop Delivery <span class="text-[#ff2e4d]">•</span></span>
+      <span class="flex items-center gap-3">🛵 Delivery Boy Service <span class="text-[#ff2e4d]">•</span></span>
+      <span class="flex items-center gap-3">🏍 Restaurant Delivery <span class="text-[#ff2e4d]">•</span></span>
+      <span class="flex items-center gap-3">👨‍🍳 Home Chef Delivery <span class="text-[#ff2e4d]">•</span></span>
+      <span class="flex items-center gap-3">☕ Coffee Shop Delivery <span class="text-[#ff2e4d]">•</span></span>
+      <span class="flex items-center gap-3">🍰 Dessert Shop Delivery <span class="text-[#ff2e4d]">•</span></span>
+      <span class="flex items-center gap-3">🎁 Gift Shop Delivery <span class="text-[#ff2e4d]">•</span></span>
+      <span class="flex items-center gap-3">🛵 Delivery Boy Service <span class="text-[#ff2e4d]">•</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ====== ABOUT ====== -->
+<section id="about" class="relative py-20 sm:py-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <div class="reveal">
+        <div class="kicker mb-6">
+          <i data-lucide="info" class="w-3 h-3"></i>
+          About Us
+        </div>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight">
+          Your trusted delivery partner <span class="text-[#ff2e4d]">across Karachi</span>
+        </h2>
+        <p class="mt-6 text-gray-400 text-base sm:text-lg leading-relaxed">
+          <span class="text-white font-semibold">Arif Delivery Service</span> provides fast and reliable delivery solutions across DHA, Clifton and other areas of Karachi. We provide professional delivery services for restaurants, home chefs, coffee shops, dessert shops and gift businesses.
+        </p>
+        <p class="mt-4 text-gray-500 text-sm sm:text-base leading-relaxed">
+          Whether you run a restaurant needing daily delivery support, a home chef growing your food business, or you want to surprise someone with a gift — our trained riders make sure every order reaches safely, quickly and professionally.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-sm">
+            <i data-lucide="shield-check" class="w-4 h-4 text-[#00e676]"></i> Trusted Riders
+          </div>
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-sm">
+            <i data-lucide="zap" class="w-4 h-4 text-[#ff2e4d]"></i> Fast Pickup
+          </div>
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-sm">
+            <i data-lucide="clock" class="w-4 h-4 text-[#ffb547]"></i> 24/7 Service
+          </div>
+        </div>
+      </div>
+
+      <!-- Counters -->
+      <div class="grid grid-cols-2 gap-4 sm:gap-6">
+        <div class="reveal reveal-delay-1 glass-card rounded-2xl p-6 relative overflow-hidden corner-deco">
+          <div class="w-12 h-12 rounded-xl bg-[#ff2e4d]/15 border border-[#ff2e4d]/30 flex items-center justify-center mb-4">
+            <i data-lucide="clock" class="w-6 h-6 text-[#ff2e4d]"></i>
+          </div>
+          <div class="counter font-display font-extrabold text-4xl sm:text-5xl text-white" data-target="24" data-suffix="/7">0</div>
+          <div class="mt-1 text-gray-400 text-sm font-medium">Available Hours</div>
+          <div class="mt-1 text-[11px] text-gray-500">Always open for you</div>
+        </div>
+
+        <div class="reveal reveal-delay-2 glass-card rounded-2xl p-6 relative overflow-hidden corner-deco">
+          <div class="w-12 h-12 rounded-xl bg-[#00e676]/15 border border-[#00e676]/30 flex items-center justify-center mb-4">
+            <i data-lucide="zap" class="w-6 h-6 text-[#00e676]"></i>
+          </div>
+          <div class="counter font-display font-extrabold text-4xl sm:text-5xl text-white" data-target="30" data-suffix=" min">0</div>
+          <div class="mt-1 text-gray-400 text-sm font-medium">Avg. Fast Delivery</div>
+          <div class="mt-1 text-[11px] text-gray-500">Quick turnaround time</div>
+        </div>
+
+        <div class="reveal reveal-delay-3 glass-card rounded-2xl p-6 relative overflow-hidden corner-deco">
+          <div class="w-12 h-12 rounded-xl bg-[#ffb547]/15 border border-[#ffb547]/30 flex items-center justify-center mb-4">
+            <i data-lucide="map-pin" class="w-6 h-6 text-[#ffb547]"></i>
+          </div>
+          <div class="counter font-display font-extrabold text-4xl sm:text-5xl text-white" data-target="100" data-suffix="%">0</div>
+          <div class="mt-1 text-gray-400 text-sm font-medium">Karachi Coverage</div>
+          <div class="mt-1 text-[11px] text-gray-500">DHA • Clifton & beyond</div>
+        </div>
+
+        <div class="reveal reveal-delay-4 glass-card rounded-2xl p-6 relative overflow-hidden corner-deco">
+          <div class="w-12 h-12 rounded-xl bg-[#ff2e4d]/15 border border-[#ff2e4d]/30 flex items-center justify-center mb-4">
+            <i data-lucide="layout-grid" class="w-6 h-6 text-[#ff2e4d]"></i>
+          </div>
+          <div class="counter font-display font-extrabold text-4xl sm:text-5xl text-white" data-target="6" data-suffix="+">0</div>
+          <div class="mt-1 text-gray-400 text-sm font-medium">Business Services</div>
+          <div class="mt-1 text-[11px] text-gray-500">Multiple delivery types</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SERVICES ====== -->
+<section id="services" class="relative py-20 sm:py-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <div class="kicker mb-6">
+        <i data-lucide="package" class="w-3 h-3"></i>
+        Our Services
+      </div>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight">
+        Delivery solutions for <span class="text-[#ff2e4d]">every business</span>
+      </h2>
+      <p class="mt-4 text-gray-400 text-base sm:text-lg">
+        From restaurants to gift shops — we cover all your delivery needs with speed, care and professionalism.
+      </p>
+    </div>
+
+    <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Restaurant Delivery -->
+      <article class="service-card reveal reveal-delay-1 glass-card rounded-2xl p-6 relative overflow-hidden">
+        <div class="flex items-start justify-between mb-5">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#ff2e4d]/20 to-[#ff2e4d]/5 border border-[#ff2e4d]/30 flex items-center justify-center">
+            <i data-lucide="utensils" class="w-7 h-7 text-[#ff2e4d]"></i>
+          </div>
+          <span class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Food</span>
+        </div>
+        <h3 class="font-display font-bold text-xl mb-2">Restaurant Delivery</h3>
+        <p class="text-gray-400 text-sm leading-relaxed mb-5">
+          Fast and reliable food delivery from restaurants to customers — keeping flavors fresh and customers happy.
+        </p>
+        <a href="#booking" class="inline-flex items-center gap-2 text-sm font-semibold text-[#ff2e4d] hover:gap-3 transition-all">
+          Book Now <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </article>
+
+      <!-- Home Chef Delivery -->
+      <article class="service-card reveal reveal-delay-2 glass-card rounded-2xl p-6 relative overflow-hidden">
+        <div class="flex items-start justify-between mb-5">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#ffb547]/20 to-[#ffb547]/5 border border-[#ffb547]/30 flex items-center justify-center">
+            <i data-lucide="chef-hat" class="w-7 h-7 text-[#ffb547]"></i>
+          </div>
+          <span class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Food</span>
+        </div>
+        <h3 class="font-display font-bold text-xl mb-2">Home Chef Delivery</h3>
+        <p class="text-gray-400 text-sm leading-relaxed mb-5">
+          Professional delivery service for home chefs and food businesses — helping you grow with reliable delivery.
+        </p>
+        <a href="#booking" class="inline-flex items-center gap-2 text-sm font-semibold text-[#ff2e4d] hover:gap-3 transition-all">
+          Book Now <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </article>
+
+      <!-- Coffee Shop Delivery -->
+      <article class="service-card reveal reveal-delay-3 glass-card rounded-2xl p-6 relative overflow-hidden">
+        <div class="flex items-start justify-between mb-5">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#a855f7]/20 to-[#a855f7]/5 border border-[#a855f7]/30 flex items-center justify-center">
+            <i data-lucide="coffee" class="w-7 h-7 text-[#a855f7]"></i>
+          </div>
+          <span class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Beverage</span>
+        </div>
+        <h3 class="font-display font-bold text-xl mb-2">Coffee Shop Delivery</h3>
+        <p class="text-gray-400 text-sm leading-relaxed mb-5">
+          Quick delivery support for coffee shops and beverage businesses — keeping every cup hot and ready.
+        </p>
+        <a href="#booking" class="inline-flex items-center gap-2 text-sm font-semibold text-[#ff2e4d] hover:gap-3 transition-all">
+          Book Now <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </article>
+
+      <!-- Dessert Shop Delivery -->
+      <article class="service-card reveal reveal-delay-1 glass-card rounded-2xl p-6 relative overflow-hidden">
+        <div class="flex items-start justify-between mb-5">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#ec4899]/20 to-[#ec4899]/5 border border-[#ec4899]/30 flex items-center justify-center">
+            <i data-lucide="cake" class="w-7 h-7 text-[#ec4899]"></i>
+          </div>
+          <span class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Sweet</span>
+        </div>
+        <h3 class="font-display font-bold text-xl mb-2">Dessert Shop Delivery</h3>
+        <p class="text-gray-400 text-sm leading-relaxed mb-5">
+          Safe and fast delivery for cakes, desserts and sweet items — handled with extra care and protection.
+        </p>
+        <a href="#booking" class="inline-flex items-center gap-2 text-sm font-semibold text-[#ff2e4d] hover:gap-3 transition-all">
+          Book Now <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </article>
+
+      <!-- Gift Shop Delivery -->
+      <article class="service-card reveal reveal-delay-2 glass-card rounded-2xl p-6 relative overflow-hidden">
+        <div class="flex items-start justify-between mb-5">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#00e676]/20 to-[#00e676]/5 border border-[#00e676]/30 flex items-center justify-center">
+            <i data-lucide="gift" class="w-7 h-7 text-[#00e676]"></i>
+          </div>
+          <span class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Surprise</span>
+        </div>
+        <h3 class="font-display font-bold text-xl mb-2">Gift Shop Delivery</h3>
+        <p class="text-gray-400 text-sm leading-relaxed mb-5">
+          Reliable gift and surprise delivery across Karachi — making every special moment even more memorable.
+        </p>
+        <a href="#booking" class="inline-flex items-center gap-2 text-sm font-semibold text-[#ff2e4d] hover:gap-3 transition-all">
+          Book Now <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </article>
+
+      <!-- Delivery Boy Service -->
+      <article class="service-card reveal reveal-delay-3 glass-card rounded-2xl p-6 relative overflow-hidden">
+        <div class="flex items-start justify-between mb-5">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#ff2e4d]/20 to-[#ff2e4d]/5 border border-[#ff2e4d]/30 flex items-center justify-center">
+            <i data-lucide="bike" class="w-7 h-7 text-[#ff2e4d]"></i>
+          </div>
+          <span class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Pro</span>
+        </div>
+        <h3 class="font-display font-bold text-xl mb-2">Delivery Boy Service</h3>
+        <p class="text-gray-400 text-sm leading-relaxed mb-5">
+          Professional delivery boys available for business delivery requirements — daily, weekly or monthly basis.
+        </p>
+        <a href="#booking" class="inline-flex items-center gap-2 text-sm font-semibold text-[#ff2e4d] hover:gap-3 transition-all">
+          Book Now <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ====== HOW IT WORKS ====== -->
+<section id="how" class="relative py-20 sm:py-28 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <div class="kicker mb-6">
+        <i data-lucide="route" class="w-3 h-3"></i>
+        How It Works
+      </div>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight">
+        Three simple steps to <span class="text-[#ff2e4d]">fast delivery</span>
+      </h2>
+      <p class="mt-4 text-gray-400 text-base sm:text-lg">
+        From pickup to drop-off — a smooth process designed for speed and reliability.
+      </p>
+    </div>
+
+    <!-- Steps with connecting path -->
+    <div class="mt-16 relative">
+      <!-- Connecting path (desktop) -->
+      <svg class="absolute top-12 left-0 right-0 w-full h-2 hidden lg:block" preserveAspectRatio="none" viewBox="0 0 1000 10" fill="none">
+        <line x1="0" y1="5" x2="1000" y2="5" stroke="rgba(255,46,77,0.2)" stroke-width="2"/>
+        <line x1="0" y1="5" x2="1000" y2="5" stroke="#ff2e4d" stroke-width="2" class="flow-path"/>
+      </svg>
+
+      <!-- Traveling bike icon (desktop) -->
+      <div class="travel-bike absolute top-6 hidden lg:block">
+        <div class="w-12 h-12 rounded-full bg-[#0c0c14] border-2 border-[#ff2e4d] flex items-center justify-center shadow-lg shadow-red-500/40">
+          <i data-lucide="bike" class="w-6 h-6 text-[#ff2e4d]"></i>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-8 lg:gap-6 relative">
+        <!-- Step 1 -->
+        <div class="reveal text-center lg:text-left">
+          <div class="flex lg:block flex-col lg:items-start items-center gap-4">
+            <div class="relative shrink-0">
+              <div class="step-circle w-24 h-24 rounded-full flex items-center justify-center">
+                <i data-lucide="phone-call" class="w-10 h-10 text-[#ff2e4d]"></i>
+              </div>
+              <div class="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-[#ff2e4d] text-white font-display font-bold text-sm flex items-center justify-center shadow-lg">1</div>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-xl mb-2">Contact Us</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">
+                Call or WhatsApp us and provide your delivery details — pickup location, drop-off and package type.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="reveal reveal-delay-2 text-center lg:text-left">
+          <div class="flex lg:block flex-col lg:items-start items-center gap-4">
+            <div class="relative shrink-0">
+              <div class="step-circle w-24 h-24 rounded-full flex items-center justify-center">
+                <i data-lucide="package" class="w-10 h-10 text-[#ff2e4d]"></i>
+              </div>
+              <div class="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-[#ff2e4d] text-white font-display font-bold text-sm flex items-center justify-center shadow-lg">2</div>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-xl mb-2">Pickup</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">
+                Our delivery rider picks up your food, package, gift or order from your location quickly and carefully.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="reveal reveal-delay-3 text-center lg:text-left">
+          <div class="flex lg:block flex-col lg:items-start items-center gap-4">
+            <div class="relative shrink-0">
+              <div class="step-circle w-24 h-24 rounded-full flex items-center justify-center">
+                <i data-lucide="package-check" class="w-10 h-10 text-[#00e676]"></i>
+              </div>
+              <div class="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-[#00e676] text-[#062b14] font-display font-bold text-sm flex items-center justify-center shadow-lg">3</div>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-xl mb-2">Fast Delivery</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">
+                Your order is delivered safely and quickly to the destination — with live updates along the way.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== ZONES & CHARGES (NEW SECTION) ====== -->
+<section id="zones" class="relative py-20 sm:py-28 overflow-hidden">
+  <!-- Ambient zone background -->
+  <div class="absolute inset-0 pointer-events-none opacity-40">
+    <div class="absolute top-20 left-[5%] w-72 h-72 glow-blob bg-[#ff2e4d]/10 rounded-full"></div>
+    <div class="absolute bottom-20 right-[5%] w-72 h-72 glow-blob bg-[#00e676]/8 rounded-full"></div>
+  </div>
+
+  <!-- Floating pins -->
+  <div class="absolute top-32 left-[8%] hidden md:block float-soft">
+    <div class="relative">
+      <span class="absolute inset-0 ping-ring rounded-full bg-[#ff2e4d]/30"></span>
+      <div class="relative w-3 h-3 bg-[#ff2e4d] rounded-full"></div>
+    </div>
+  </div>
+  <div class="absolute bottom-40 right-[10%] hidden md:block float-soft" style="animation-delay:1.5s">
+    <div class="relative">
+      <span class="absolute inset-0 ping-ring rounded-full bg-[#00e676]/30" style="animation-delay:1.5s"></span>
+      <div class="relative w-3 h-3 bg-[#00e676] rounded-full"></div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <div class="kicker mb-6">
+        <i data-lucide="map" class="w-3 h-3"></i>
+        Zones & Charges
+      </div>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight">
+        Delivery Zones & <span class="text-[#ff2e4d]">Flat Charges</span>
+      </h2>
+      <p class="mt-4 text-gray-400 text-base sm:text-lg">
+        Transparent delivery charges based on your delivery area.
+      </p>
+    </div>
+
+    <!-- Animated Delivery Route Banner -->
+    <div class="mt-14 relative h-16 sm:h-20 reveal">
+      <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 1200 80" fill="none">
+        <!-- Dotted route path -->
+        <path id="zoneRoute" d="M 60 40 Q 300 10, 600 40 T 1140 40" stroke="rgba(255,46,77,0.3)" stroke-width="2" fill="none" stroke-dasharray="6 6"/>
+        <path d="M 60 40 Q 300 10, 600 40 T 1140 40" stroke="#ff2e4d" stroke-width="2" fill="none" stroke-dasharray="6 6" class="flow-path"/>
+      </svg>
+      <!-- Pickup point -->
+      <div class="absolute left-[2%] top-1/2 -translate-y-1/2 flex flex-col items-center">
+        <div class="w-10 h-10 rounded-full bg-[#ff2e4d]/15 border border-[#ff2e4d]/40 flex items-center justify-center">
+          <i data-lucide="package" class="w-5 h-5 text-[#ff2e4d]"></i>
+        </div>
+        <span class="text-[10px] text-gray-500 mt-1 uppercase tracking-wider hidden sm:block">Pickup</span>
+      </div>
+      <!-- Moving Bike -->
+      <div id="zoneBike" class="absolute top-1/2 -translate-y-1/2" style="left: 0;">
+        <div class="w-10 h-10 rounded-full bg-[#0c0c14] border-2 border-[#ff2e4d] flex items-center justify-center shadow-lg shadow-red-500/40">
+          <i data-lucide="bike" class="w-5 h-5 text-[#ff2e4d]"></i>
+        </div>
+      </div>
+      <!-- Drop-off point -->
+      <div class="absolute right-[2%] top-1/2 -translate-y-1/2 flex flex-col items-center">
+        <div class="w-10 h-10 rounded-full bg-[#00e676]/15 border border-[#00e676]/40 flex items-center justify-center">
+          <i data-lucide="map-pin" class="w-5 h-5 text-[#00e676]"></i>
+        </div>
+        <span class="text-[10px] text-gray-500 mt-1 uppercase tracking-wider hidden sm:block">Delivered</span>
+      </div>
+    </div>
+
+    <!-- Zone Cards Grid -->
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      
+      <!-- ZONE A -->
+      <article class="zone-card reveal reveal-delay-1 rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-5">
+          <div class="zone-badge px-3 py-1.5 rounded-lg text-xs font-bold tracking-wider uppercase">Zone A</div>
+          <i data-lucide="map-pin" class="w-5 h-5 text-[#ff2e4d]"></i>
+        </div>
+        <div class="mb-4">
+          <div class="text-xs text-gray-500 uppercase tracking-wider mb-1">Starting From</div>
+          <div class="price-num text-4xl sm:text-5xl">
+            <span class="text-lg align-top">PKR</span> <span class="zone-price" data-target="160">0</span>
+          </div>
+        </div>
+        <button class="toggle-areas w-full flex items-center justify-between text-sm font-semibold text-gray-300 hover:text-white py-2 border-t border-white/5">
+          <span class="flex items-center gap-2"><i data-lucide="list" class="w-4 h-4 text-[#ff2e4d]"></i> View Areas</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 chevron"></i>
+        </button>
+        <div class="areas-list">
+          <div class="flex flex-wrap gap-2 pt-3">
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">DHA — All Phases</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Clifton — All Blocks</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Frere Town</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Bath Island</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Civil Lines</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Shahrah-e-Faisal side</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Cantt</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Jinnah Hospital area</span>
+          </div>
+          <div class="mt-3 p-3 rounded-lg bg-[#ff2e4d]/5 border border-[#ff2e4d]/15">
+            <div class="text-[11px] text-[#ff2e4d] font-bold uppercase tracking-wider mb-1">Extra Radius Zone</div>
+            <div class="flex flex-wrap gap-2">
+              <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Phase 8</span>
+              <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Creek Vista</span>
+              <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Emaar</span>
+            </div>
+          </div>
+        </div>
+        <a href="https://wa.me/923007029197?text=I%20want%20to%20book%20a%20delivery%20in%20Zone%20A" target="_blank" rel="noopener" class="btn-green mt-5 w-full px-4 py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> Book Delivery
+        </a>
+        <p class="text-[10px] text-gray-500 mt-2 text-center">Final charges may vary depending on exact pickup and delivery distance.</p>
+      </article>
+
+      <!-- ZONE B -->
+      <article class="zone-card reveal reveal-delay-2 rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-5">
+          <div class="zone-badge px-3 py-1.5 rounded-lg text-xs font-bold tracking-wider uppercase">Zone B</div>
+          <i data-lucide="map-pin" class="w-5 h-5 text-[#ff2e4d]"></i>
+        </div>
+        <div class="mb-4">
+          <div class="text-xs text-gray-500 uppercase tracking-wider mb-1">Flat Charges</div>
+          <div class="price-num text-4xl sm:text-5xl">
+            <span class="text-lg align-top">PKR</span> <span class="zone-price" data-target="260">0</span>
+          </div>
+        </div>
+        <button class="toggle-areas w-full flex items-center justify-between text-sm font-semibold text-gray-300 hover:text-white py-2 border-t border-white/5">
+          <span class="flex items-center gap-2"><i data-lucide="list" class="w-4 h-4 text-[#ff2e4d]"></i> View Areas</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 chevron"></i>
+        </button>
+        <div class="areas-list">
+          <div class="flex flex-wrap gap-2 pt-3">
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Lalazar</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Defence View</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Jinnah Heights</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Lucky Star</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Mehmoodabad</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Saddar</span>
+          </div>
+        </div>
+        <a href="https://wa.me/923007029197?text=I%20want%20to%20book%20a%20delivery%20in%20Zone%20B" target="_blank" rel="noopener" class="btn-green mt-5 w-full px-4 py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> Book Delivery
+        </a>
+      </article>
+
+      <!-- ZONE C -->
+      <article class="zone-card reveal reveal-delay-3 rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-5">
+          <div class="zone-badge px-3 py-1.5 rounded-lg text-xs font-bold tracking-wider uppercase">Zone C</div>
+          <i data-lucide="map-pin" class="w-5 h-5 text-[#ff2e4d]"></i>
+        </div>
+        <div class="mb-4">
+          <div class="text-xs text-gray-500 uppercase tracking-wider mb-1">Flat Charges</div>
+          <div class="price-num text-4xl sm:text-5xl">
+            <span class="text-lg align-top">PKR</span> <span class="zone-price" data-target="360">0</span>
+          </div>
+        </div>
+        <button class="toggle-areas w-full flex items-center justify-between text-sm font-semibold text-gray-300 hover:text-white py-2 border-t border-white/5">
+          <span class="flex items-center gap-2"><i data-lucide="list" class="w-4 h-4 text-[#ff2e4d]"></i> View Areas</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 chevron"></i>
+        </button>
+        <div class="areas-list">
+          <div class="flex flex-wrap gap-2 pt-3">
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Sindhi Muslim Society</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">PECHS</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Kashmir Road</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Jamshed Road</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Garden East</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Bahadurabad</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Sharifabad</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">M. Ali Society</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">KDA Scheme 1</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Shahrah-e-Faisal (Karsaz)</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Khairabad</span>
+          </div>
+        </div>
+        <a href="https://wa.me/923007029197?text=I%20want%20to%20book%20a%20delivery%20in%20Zone%20C" target="_blank" rel="noopener" class="btn-green mt-5 w-full px-4 py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> Book Delivery
+        </a>
+      </article>
+
+      <!-- ZONE D -->
+      <article class="zone-card reveal reveal-delay-1 rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-5">
+          <div class="zone-badge px-3 py-1.5 rounded-lg text-xs font-bold tracking-wider uppercase">Zone D</div>
+          <i data-lucide="map-pin" class="w-5 h-5 text-[#ff2e4d]"></i>
+        </div>
+        <div class="mb-4">
+          <div class="text-xs text-gray-500 uppercase tracking-wider mb-1">Flat Charges</div>
+          <div class="price-num text-4xl sm:text-5xl">
+            <span class="text-lg align-top">PKR</span> <span class="zone-price" data-target="460">0</span>
+          </div>
+        </div>
+        <button class="toggle-areas w-full flex items-center justify-between text-sm font-semibold text-gray-300 hover:text-white py-2 border-t border-white/5">
+          <span class="flex items-center gap-2"><i data-lucide="list" class="w-4 h-4 text-[#ff2e4d]"></i> View Areas</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 chevron"></i>
+        </button>
+        <div class="areas-list">
+          <div class="flex flex-wrap gap-2 pt-3">
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Korangi</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Nishtar Road</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Dalmia</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Askari 4</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Garden West</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">PNS Haider</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">PIB Colony</span>
+          </div>
+        </div>
+        <a href="https://wa.me/923007029197?text=I%20want%20to%20book%20a%20delivery%20in%20Zone%20D" target="_blank" rel="noopener" class="btn-green mt-5 w-full px-4 py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> Book Delivery
+        </a>
+      </article>
+
+      <!-- ZONE E -->
+      <article class="zone-card reveal reveal-delay-2 rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-5">
+          <div class="zone-badge px-3 py-1.5 rounded-lg text-xs font-bold tracking-wider uppercase">Zone E</div>
+          <i data-lucide="map-pin" class="w-5 h-5 text-[#ff2e4d]"></i>
+        </div>
+        <div class="mb-4">
+          <div class="text-xs text-gray-500 uppercase tracking-wider mb-1">Radius / Flat Charges</div>
+          <div class="price-num text-4xl sm:text-5xl">
+            <span class="text-lg align-top">PKR</span> <span class="zone-price" data-target="560">0</span>
+          </div>
+        </div>
+        <button class="toggle-areas w-full flex items-center justify-between text-sm font-semibold text-gray-300 hover:text-white py-2 border-t border-white/5">
+          <span class="flex items-center gap-2"><i data-lucide="list" class="w-4 h-4 text-[#ff2e4d]"></i> View Areas</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 chevron"></i>
+        </button>
+        <div class="areas-list">
+          <div class="flex flex-wrap gap-2 pt-3">
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Gulshan-e-Iqbal</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Gulistan-e-Johar</span>
+          </div>
+        </div>
+        <a href="https://wa.me/923007029197?text=I%20want%20to%20book%20a%20delivery%20in%20Zone%20E" target="_blank" rel="noopener" class="btn-green mt-5 w-full px-4 py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> Book Delivery
+        </a>
+      </article>
+
+      <!-- ZONE F -->
+      <article class="zone-card reveal reveal-delay-3 rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-5">
+          <div class="zone-badge px-3 py-1.5 rounded-lg text-xs font-bold tracking-wider uppercase">Zone F</div>
+          <i data-lucide="map-pin" class="w-5 h-5 text-[#ff2e4d]"></i>
+        </div>
+        <div class="mb-4">
+          <div class="text-xs text-gray-500 uppercase tracking-wider mb-1">Flat Charges</div>
+          <div class="price-num text-4xl sm:text-5xl">
+            <span class="text-lg align-top">PKR</span> <span class="zone-price" data-target="560">0</span>
+          </div>
+        </div>
+        <button class="toggle-areas w-full flex items-center justify-between text-sm font-semibold text-gray-300 hover:text-white py-2 border-t border-white/5">
+          <span class="flex items-center gap-2"><i data-lucide="list" class="w-4 h-4 text-[#ff2e4d]"></i> View Areas</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 chevron"></i>
+        </button>
+        <div class="areas-list">
+          <div class="flex flex-wrap gap-2 pt-3">
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Nazimabad</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">North Nazimabad</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Sindhi Muslim</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">FB Area</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Liaquatabad</span>
+          </div>
+        </div>
+        <a href="https://wa.me/923007029197?text=I%20want%20to%20book%20a%20delivery%20in%20Zone%20F" target="_blank" rel="noopener" class="btn-green mt-5 w-full px-4 py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> Book Delivery
+        </a>
+      </article>
+
+      <!-- ZONE G -->
+      <article class="zone-card reveal reveal-delay-1 rounded-2xl p-6 sm:col-span-2 lg:col-span-1">
+        <div class="flex items-center justify-between mb-5">
+          <div class="zone-badge px-3 py-1.5 rounded-lg text-xs font-bold tracking-wider uppercase">Zone G</div>
+          <i data-lucide="map-pin" class="w-5 h-5 text-[#ff2e4d]"></i>
+        </div>
+        <div class="mb-4">
+          <div class="text-xs text-gray-500 uppercase tracking-wider mb-1">Flat Charges</div>
+          <div class="price-num text-4xl sm:text-5xl">
+            <span class="text-lg align-top">PKR</span> <span class="zone-price" data-target="750">0</span>
+          </div>
+        </div>
+        <button class="toggle-areas w-full flex items-center justify-between text-sm font-semibold text-gray-300 hover:text-white py-2 border-t border-white/5">
+          <span class="flex items-center gap-2"><i data-lucide="list" class="w-4 h-4 text-[#ff2e4d]"></i> View Areas</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 chevron"></i>
+        </button>
+        <div class="areas-list">
+          <div class="flex flex-wrap gap-2 pt-3">
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Scheme 33</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Landhi</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Malir</span>
+            <span class="area-pill px-3 py-1.5 rounded-lg text-xs text-gray-300">Safoora</span>
+          </div>
+        </div>
+        <a href="https://wa.me/923007029197?text=I%20want%20to%20book%20a%20delivery%20in%20Zone%20G" target="_blank" rel="noopener" class="btn-green mt-5 w-full px-4 py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> Book Delivery
+        </a>
+      </article>
+    </div>
+
+    <!-- OUT OF RADIUS ZONE -->
+    <div class="mt-8 out-radius-card rounded-2xl p-6 sm:p-8 reveal reveal-delay-2 relative overflow-hidden">
+      <div class="absolute -top-16 -right-16 w-48 h-48 glow-blob bg-[#00e676]/15 rounded-full"></div>
+      <div class="grid sm:grid-cols-[1fr_auto] gap-6 items-center relative z-10">
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-12 h-12 rounded-xl bg-[#00e676]/15 border border-[#00e676]/40 flex items-center justify-center">
+              <i data-lucide="map-pin-off" class="w-6 h-6 text-[#00e676]"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl">Out of Radius Zone</h3>
+          </div>
+          <p class="text-gray-300 text-sm sm:text-base max-w-xl">
+            Your area is outside our standard delivery zones? No problem! Contact us on WhatsApp to confirm availability and delivery charges.
+          </p>
+        </div>
+        <a href="https://wa.me/923007029197?text=I%20want%20to%20check%20delivery%20availability%20for%20my%20area" target="_blank" rel="noopener" class="btn-green px-6 py-4 rounded-xl font-bold flex items-center justify-center gap-2 whitespace-nowrap">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+          Check Your Area on WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- Please Note -->
+    <div class="mt-8 max-w-3xl mx-auto reveal">
+      <div class="flex items-start gap-3 p-4 rounded-xl bg-white/[0.02] border border-white/5">
+        <i data-lucide="info" class="w-5 h-5 text-[#ffb547] shrink-0 mt-0.5"></i>
+        <div>
+          <h4 class="font-display font-bold text-sm mb-1">Please Note</h4>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Delivery charges are based on the service zone and distance. For locations outside the listed zones or special delivery requirements, please contact us on WhatsApp for confirmation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CTA SECTION ====== -->
+<section class="relative py-16 sm:py-20 overflow-hidden">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="reveal glass-card rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden corner-deco">
+      <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-80 h-40 glow-blob bg-[#ff2e4d]/20 rounded-full"></div>
+      <div class="relative z-10">
+        <div class="kicker mb-6 inline-flex">
+          <span class="w-2 h-2 rounded-full bg-[#00e676] live-dot"></span>
+          Available 24/7
+        </div>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-tight">
+          Need a Delivery <span class="text-[#ff2e4d]">Right Now?</span>
+        </h2>
+        <p class="mt-4 text-gray-400 text-base sm:text-lg max-w-xl mx-auto">
+          Fast, Safe & Reliable Delivery Service Available 24/7 Across Karachi.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+          <a href="https://wa.me/923007029197" target="_blank" rel="noopener" class="btn-green px-7 py-4 rounded-xl font-bold flex items-center justify-center gap-2">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            WhatsApp Us
+          </a>
+          <a href="tel:+923007029197" class="btn-primary px-7 py-4 rounded-xl font-bold flex items-center justify-center gap-2">
+            <i data-lucide="phone" class="w-5 h-5"></i>
+            Call +92 300 7029197
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SERVICE AREA ====== -->
+<section id="area" class="relative py-20 sm:py-28 map-bg overflow-hidden">
+  <!-- Animated map background -->
+  <svg class="absolute inset-0 w-full h-full opacity-30 pointer-events-none" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 800">
+    <defs>
+      <pattern id="areaGrid" width="60" height="60" patternUnits="userSpaceOnUse">
+        <path d="M 60 0 L 0 0 0 60" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="1440" height="800" fill="url(#areaGrid)"/>
+    <!-- Roads -->
+    <path d="M 0 200 Q 400 150, 700 250 T 1440 200" stroke="rgba(255,46,77,0.2)" stroke-width="3" fill="none"/>
+    <path d="M 0 400 Q 500 350, 900 450 T 1440 400" stroke="rgba(255,46,77,0.15)" stroke-width="2" fill="none"/>
+    <path d="M 0 600 Q 400 550, 700 650 T 1440 600" stroke="rgba(255,255,255,0.06)" stroke-width="2" fill="none"/>
+    <path d="M 200 0 Q 250 400, 200 800" stroke="rgba(255,255,255,0.04)" stroke-width="2" fill="none"/>
+    <path d="M 800 0 Q 850 400, 800 800" stroke="rgba(255,46,77,0.1)" stroke-width="2" fill="none"/>
+  </svg>
+
+  <!-- Floating pins -->
+  <div class="absolute top-20 left-[10%] map-pin hidden md:flex flex-col items-center">
+    <div class="relative">
+      <span class="absolute inset-0 ping-ring rounded-full bg-[#ff2e4d]/40"></span>
+      <span class="relative w-4 h-4 bg-[#ff2e4d] rounded-full border-2 border-white shadow-lg"></span>
+    </div>
+  </div>
+  <div class="absolute top-40 right-[15%] map-pin hidden md:flex flex-col items-center" style="animation-delay:1s">
+    <div class="relative">
+      <span class="absolute inset-0 ping-ring rounded-full bg-[#00e676]/40" style="animation-delay:1s"></span>
+      <span class="relative w-4 h-4 bg-[#00e676] rounded-full border-2 border-white shadow-lg"></span>
+    </div>
+  </div>
+  <div class="absolute bottom-32 left-[20%] map-pin hidden md:flex flex-col items-center" style="animation-delay:2s">
+    <div class="relative">
+      <span class="absolute inset-0 ping-ring rounded-full bg-[#ffb547]/40" style="animation-delay:2s"></span>
+      <span class="relative w-4 h-4 bg-[#ffb547] rounded-full border-2 border-white shadow-lg"></span>
+    </div>
+  </div>
+  <div class="absolute bottom-20 right-[25%] map-pin hidden md:flex flex-col items-center" style="animation-delay:0.5s">
+    <div class="relative">
+      <span class="absolute inset-0 ping-ring rounded-full bg-white/30" style="animation-delay:0.5s"></span>
+      <span class="relative w-3 h-3 bg-white rounded-full border-2 border-[#ff2e4d]"></span>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <div class="kicker mb-6">
+        <i data-lucide="map" class="w-3 h-3"></i>
+        Service Area
+      </div>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight">
+        We provide delivery service <span class="text-[#ff2e4d]">across Karachi</span>
+      </h2>
+      <p class="mt-4 text-gray-400 text-base sm:text-lg">
+        Primarily serving DHA and Clifton — and covering all areas across Karachi with fast, reliable delivery.
+      </p>
+    </div>
+
+    <div class="mt-12 grid sm:grid-cols-3 gap-5 max-w-4xl mx-auto">
+      <div class="reveal reveal-delay-1 glass-card rounded-2xl p-6 text-center">
+        <div class="w-14 h-14 mx-auto rounded-xl bg-[#ff2e4d]/15 border border-[#ff2e4d]/30 flex items-center justify-center mb-4">
+          <i data-lucide="map-pin" class="w-7 h-7 text-[#ff2e4d]"></i>
+        </div>
+        <h3 class="font-display font-bold text-xl">DHA</h3>
+        <p class="text-gray-400 text-sm mt-1">Defence Housing Authority — all phases covered</p>
+      </div>
+      <div class="reveal reveal-delay-2 glass-card rounded-2xl p-6 text-center">
+        <div class="w-14 h-14 mx-auto rounded-xl bg-[#00e676]/15 border border-[#00e676]/30 flex items-center justify-center mb-4">
+          <i data-lucide="map-pin" class="w-7 h-7 text-[#00e676]"></i>
+        </div>
+        <h3 class="font-display font-bold text-xl">Clifton</h3>
+        <p class="text-gray-400 text-sm mt-1">Clifton & adjacent neighborhoods covered</p>
+      </div>
+      <div class="reveal reveal-delay-3 glass-card rounded-2xl p-6 text-center">
+        <div class="w-14 h-14 mx-auto rounded-xl bg-[#ffb547]/15 border border-[#ffb547]/30 flex items-center justify-center mb-4">
+          <i data-lucide="map-pin" class="w-7 h-7 text-[#ffb547]"></i>
+        </div>
+        <h3 class="font-display font-bold text-xl">Across Karachi</h3>
+        <p class="text-gray-400 text-sm mt-1">Extended coverage throughout Karachi city</p>
+      </div>
+    </div>
+
+    <div class="mt-10 text-center reveal reveal-delay-4">
+      <a href="#booking" class="btn-primary inline-flex items-center gap-2 px-7 py-4 rounded-xl font-bold">
+        <i data-lucide="send" class="w-5 h-5"></i>
+        Check Availability
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== BUSINESS HOURS / 24H ====== -->
+<section class="relative py-20 sm:py-28">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="reveal glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden corner-deco">
+      <!-- Glow -->
+      <div class="absolute -top-20 -right-20 w-60 h-60 glow-blob bg-[#00e676]/15 rounded-full"></div>
+      <div class="absolute -bottom-20 -left-20 w-60 h-60 glow-blob bg-[#ff2e4d]/15 rounded-full"></div>
+
+      <div class="grid sm:grid-cols-[auto_1fr] gap-8 sm:gap-10 items-center relative z-10">
+        <!-- Animated clock -->
+        <div class="mx-auto sm:mx-0">
+          <svg viewBox="0 0 120 120" class="w-32 h-32 sm:w-40 sm:h-40">
+            <circle cx="60" cy="60" r="54" fill="rgba(0,230,118,0.05)" stroke="rgba(0,230,118,0.3)" stroke-width="2"/>
+            <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <!-- Hour markers -->
+            <g stroke="rgba(255,255,255,0.4)" stroke-width="2">
+              <line x1="60" y1="8" x2="60" y2="14"/>
+              <line x1="60" y1="106" x2="60" y2="112"/>
+              <line x1="8" y1="60" x2="14" y2="60"/>
+              <line x1="106" y1="60" x2="112" y2="60"/>
+            </g>
+            <g stroke="rgba(255,255,255,0.2)" stroke-width="1">
+              <line x1="60" y1="10" x2="60" y2="14" transform="rotate(30 60 60)"/>
+              <line x1="60" y1="10" x2="60" y2="14" transform="rotate(60 60 60)"/>
+              <line x1="60" y1="10" x2="60" y2="14" transform="rotate(120 60 60)"/>
+              <line x1="60" y1="10" x2="60" y2="14" transform="rotate(150 60 60)"/>
+              <line x1="60" y1="10" x2="60" y2="14" transform="rotate(210 60 60)"/>
+              <line x1="60" y1="10" x2="60" y2="14" transform="rotate(240 60 60)"/>
+              <line x1="60" y1="10" x2="60" y2="14" transform="rotate(300 60 60)"/>
+              <line x1="60" y1="10" x2="60" y2="14" transform="rotate(330 60 60)"/>
+            </g>
+            <!-- Numbers -->
+            <text x="60" y="24" text-anchor="middle" font-family="Sora" font-size="8" fill="rgba(255,255,255,0.6)" font-weight="700">12</text>
+            <text x="100" y="64" text-anchor="middle" font-family="Sora" font-size="8" fill="rgba(255,255,255,0.6)" font-weight="700">3</text>
+            <text x="60" y="104" text-anchor="middle" font-family="Sora" font-size="8" fill="rgba(255,255,255,0.6)" font-weight="700">6</text>
+            <text x="20" y="64" text-anchor="middle" font-family="Sora" font-size="8" fill="rgba(255,255,255,0.6)" font-weight="700">9</text>
+            <!-- Hands -->
+            <line x1="60" y1="60" x2="60" y2="30" stroke="rgba(255,255,255,0.8)" stroke-width="3" stroke-linecap="round" class="clock-hand-h"/>
+            <line x1="60" y1="60" x2="88" y2="60" stroke="rgba(255,255,255,0.6)" stroke-width="2" stroke-linecap="round" class="clock-hand-m"/>
+            <line x1="60" y1="60" x2="60" y2="20" stroke="#00e676" stroke-width="1.5" stroke-linecap="round" class="clock-hand-s"/>
+            <circle cx="60" cy="60" r="4" fill="#00e676"/>
+            <circle cx="60" cy="60" r="2" fill="#07070c"/>
+          </svg>
+        </div>
+
+        <div class="text-center sm:text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#00e676]/10 border border-[#00e676]/30 mb-4">
+            <span class="w-2 h-2 rounded-full bg-[#00e676] live-dot"></span>
+            <span class="text-[#00e676] font-bold text-xs tracking-wider uppercase">Open Now</span>
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-tight">
+            Available <span class="text-[#00e676]">24 Hours</span>
+          </h2>
+          <p class="mt-4 text-gray-400 text-base sm:text-lg max-w-md mx-auto sm:mx-0">
+            We are available 24/7 to help with your delivery needs. Day or night — our riders are always ready to deliver.
+          </p>
+          <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center sm:justify-start">
+            <a href="tel:+923007029197" class="btn-primary px-6 py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+              Call Now
+            </a>
+            <a href="https://wa.me/923007029197" target="_blank" rel="noopener" class="btn-green px-6 py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== BOOKING FORM ====== -->
+<section id="booking" class="relative py-20 sm:py-28">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <div class="kicker mb-6">
+        <i data-lucide="send" class="w-3 h-3"></i>
+        Book a Delivery
+      </div>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight">
+        Send your <span class="text-[#ff2e4d]">delivery request</span>
+      </h2>
+      <p class="mt-4 text-gray-400 text-base sm:text-lg">
+        Fill the form below and your booking details will be sent directly to our WhatsApp for instant confirmation.
+      </p>
+    </div>
+
+    <form id="bookingForm" class="mt-12 glass-card rounded-3xl p-6 sm:p-10 reveal reveal-delay-1 relative overflow-hidden corner-deco">
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label for="custName" class="block text-sm font-medium text-gray-300 mb-2">Customer Name <span class="text-[#ff2e4d]">*</span></label>
+          <input type="text" id="custName" name="custName" required placeholder="Your full name" class="field w-full px-4 py-3 rounded-xl text-sm">
+        </div>
+        <div>
+          <label for="custPhone" class="block text-sm font-medium text-gray-300 mb-2">Phone Number <span class="text-[#ff2e4d]">*</span></label>
+          <input type="tel" id="custPhone" name="custPhone" required placeholder="03XX XXXXXXX" class="field w-full px-4 py-3 rounded-xl text-sm">
+        </div>
+        <div>
+          <label for="pickupLoc" class="block text-sm font-medium text-gray-300 mb-2">Pickup Location <span class="text-[#ff2e4d]">*</span></label>
+          <input type="text" id="pickupLoc" name="pickupLoc" required placeholder="Restaurant / shop address" class="field w-full px-4 py-3 rounded-xl text-sm">
+        </div>
+        <div>
+          <label for="dropLoc" class="block text-sm font-medium text-gray-300 mb-2">Delivery Location <span class="text-[#ff2e4d]">*</span></label>
+          <input type="text" id="dropLoc" name="dropLoc" required placeholder="Delivery address" class="field w-full px-4 py-3 rounded-xl text-sm">
+        </div>
+        <div>
+          <label for="serviceType" class="block text-sm font-medium text-gray-300 mb-2">Service Type <span class="text-[#ff2e4d]">*</span></label>
+          <select id="serviceType" name="serviceType" required class="field w-full px-4 py-3 rounded-xl text-sm">
+            <option value="" disabled selected>Select service</option>
+            <option>Restaurant Delivery</option>
+            <option>Home Chef Delivery</option>
+            <option>Coffee Shop Delivery</option>
+            <option>Dessert Shop Delivery</option>
+            <option>Gift Shop Delivery</option>
+            <option>Delivery Boy Service</option>
+          </select>
+        </div>
+        <div>
+          <label for="pickupTime" class="block text-sm font-medium text-gray-300 mb-2">Preferred Pickup Time <span class="text-[#ff2e4d]">*</span></label>
+          <input type="datetime-local" id="pickupTime" name="pickupTime" required class="field w-full px-4 py-3 rounded-xl text-sm">
+        </div>
+        <div class="sm:col-span-2">
+          <label for="details" class="block text-sm font-medium text-gray-300 mb-2">Package / Order Details <span class="text-[#ff2e4d]">*</span></label>
+          <textarea id="details" name="details" rows="4" required placeholder="Describe your package / order — items, quantity, special instructions..." class="field w-full px-4 py-3 rounded-xl text-sm resize-none"></textarea>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col sm:flex-row gap-3 items-center justify-between">
+        <p class="text-xs text-gray-500 flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4 text-[#00e676]"></i>
+          Your request will be sent via WhatsApp for instant confirmation.
+        </p>
+        <button type="submit" class="btn-primary w-full sm:w-auto px-8 py-4 rounded-xl font-bold flex items-center justify-center gap-2">
+          <i data-lucide="send" class="w-5 h-5"></i>
+          Send Delivery Request
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ====== TESTIMONIALS ====== -->
+<section class="relative py-20 sm:py-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <div class="kicker mb-6">
+        <i data-lucide="quote" class="w-3 h-3"></i>
+        Testimonials
+      </div>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight">
+        Trusted by <span class="text-[#ff2e4d]">Karachi businesses</span>
+      </h2>
+      <p class="mt-4 text-gray-400 text-base sm:text-lg">
+        Real reviews from restaurants, home chefs and customers who rely on our delivery service every day.
+      </p>
+    </div>
+
+    <div class="mt-12 grid md:grid-cols-3 gap-5">
+      <article class="reveal reveal-delay-1 testimonial-card rounded-2xl p-6">
+        <div class="flex items-center gap-1 mb-4">
+          <i data-lucide="star" class="w-4 h-4 text-[#ffb547] fill-[#ffb547]"></i>
+          <i data-lucide="star" class="w-4 h-4 text-[#ffb547] fill-[#ffb547]"></i>
+          <i data-lucide="star" class="w-4 h-4 text-[#ffb547] fill-[#ffb547]"></i>
+          <i data-lucide="star" class="w-4 h-4 text-[#ffb547] fill-[#ffb547]"></i>
+          <i data-lucide="star" class="w-4 h-4 text-[#ffb547] fill-[#ffb547]"></i>
+        </div>
+        <h3 class="font-display font-bold text-lg mb-2">Fast & Reliable Service</h3>
+        <p class="text-gray-400 text-sm leading-relaxed mb-5">
+          "Arif bhai's delivery service is the best in DHA. Always on time, professional riders and our food always reaches hot. Highly recommended for any restaurant."
+        </p>
+        <div class="flex items-center gap-3 pt-4 border-t border-white/5">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#ff2e4d] to-[#c8203a] flex items-center justify-center font-display font-bold text-sm">AK</div>
+          <div>
+            <div class="font-semibold text-sm">Ahmed Khan</div>
+            <div class="text-xs text-gray-500">Restaurant Owner • DHA</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="reveal reveal-delay-2 testimonial-card rounded-2xl p-6">
+        <div class="flex items-center gap-1 mb-4">
+          <i data-lucide="star" class="w-4 h-4 text-[#ffb547] fill-[#ffb547]"></i>
+          <i data-lucide="star" class="w-4 h-4 text-[#ffb547] fill-[#ffb547]"></i>
+          <i data-lucide="star" class="w-4 h-4 text-[#ffb547] fill-[#ffb547]"></i>
+          <i data-lucide="star" class="w-4 h-4 text-[#ffb547] fill-[#ffb547]"></i>
+          <i data-lucide="star" class="w-4 h-4 text-[#ffb547] fill-[#ffb547]"></i>
+        </div>
+        <h3 class="font-display font-bold text-lg mb-2">Professional Delivery</h3>
+        <p class="text-gray-400 text-sm leading-relaxed mb-5">
+          "As a home chef, I needed a delivery partner I could trust. Arif Delivery Service has been incredible — punctual, courteous and never disappoints my customers."
+        </p>
+        <div class="flex items-center gap-3 pt-4 border-t border-white/5">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#ffb547] to-[#c87a1f] flex items-center justify-center font-display font-bold text-sm">SR</div>
+          <div>
+            <div class="font-semibold text-sm">Sana Rahman</div>
+            <div class="text-xs text-gray-500">Home Chef • Clifton</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="reveal reveal-delay-3 testimonial-card rounded-2xl p-6">
+        <div class="flex items-center gap-1 mb-4">
+          <i data-lucide="star" class="w-4 h-4 text-[#ffb547] fill-[#ffb547]"></i>
+          <i data-lucide="star" class="w-4 h-4 text-[#ffb547] fill-[#ffb547]"></i>
+          <i data-lucide="star" class="w-4 h-4 text-[#ffb547] fill-[#ffb547]"></i>
+          <i data-lucide="star" class="w-4 h-4 text-[#ffb547] fill-[#ffb547]"></i>
+          <i data-lucide="star" class="w-4 h-4 text-[#ffb547] fill-[#ffb547]"></i>
+        </div>
+        <h3 class="font-display font-bold text-lg mb-2">Trusted Karachi Delivery</h3>
+        <p class="text-gray-400 text-sm leading-relaxed mb-5">
+          "Sent a birthday gift to my sister in Clifton — delivered within 30 minutes with proper care. The 24/7 availability is what makes this service stand out in Karachi."
+        </p>
+        <div class="flex items-center gap-3 pt-4 border-t border-white/5">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#00e676] to-[#00c853] flex items-center justify-center font-display font-bold text-sm text-[#062b14]">FA</div>
+          <div>
+            <div class="font-semibold text-sm">Fatima Ali</div>
+            <div class="text-xs text-gray-500">Customer • Gulshan</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CONTACT ====== -->
+<section id="contact" class="relative py-20 sm:py-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <div class="kicker mb-6">
+        <i data-lucide="phone" class="w-3 h-3"></i>
+        Contact Us
+      </div>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight">
+        Get in touch — <span class="text-[#ff2e4d]">we're here 24/7</span>
+      </h2>
+      <p class="mt-4 text-gray-400 text-base sm:text-lg">
+        Call, WhatsApp or email us anytime. We're always ready to take your delivery requests.
+      </p>
+    </div>
+
+    <div class="mt-14 grid lg:grid-cols-2 gap-8">
+      <!-- Contact info -->
+      <div class="reveal space-y-4">
+        <a href="tel:+923007029197" class="glass-card rounded-2xl p-5 flex items-center gap-4 hover:border-[#ff2e4d]/50 transition-colors">
+          <div class="w-14 h-14 rounded-xl bg-[#ff2e4d]/15 border border-[#ff2e4d]/30 flex items-center justify-center shrink-0">
+            <i data-lucide="phone" class="w-6 h-6 text-[#ff2e4d]"></i>
+          </div>
+          <div class="flex-1">
+            <div class="text-xs text-gray-500 uppercase tracking-wider">Phone — Click to call</div>
+            <div class="font-display font-bold text-lg">+92 300 7029197</div>
+          </div>
+          <i data-lucide="arrow-up-right" class="w-5 h-5 text-gray-500"></i>
+        </a>
+
+        <a href="https://wa.me/923007029197" target="_blank" rel="noopener" class="glass-card rounded-2xl p-5 flex items-center gap-4 hover:border-[#00e676]/50 transition-colors">
+          <div class="w-14 h-14 rounded-xl bg-[#00e676]/15 border border-[#00e676]/30 flex items-center justify-center shrink-0">
+            <i data-lucide="message-circle" class="w-6 h-6 text-[#00e676]"></i>
+          </div>
+          <div class="flex-1">
+            <div class="text-xs text-gray-500 uppercase tracking-wider">WhatsApp — Chat with us</div>
+            <div class="font-display font-bold text-lg">+92 300 7029197</div>
+          </div>
+          <i data-lucide="arrow-up-right" class="w-5 h-5 text-gray-500"></i>
+        </a>
+
+        <a href="mailto:arifhussain2381@gmail.com" class="glass-card rounded-2xl p-5 flex items-center gap-4 hover:border-[#ff2e4d]/50 transition-colors">
+          <div class="w-14 h-14 rounded-xl bg-[#ff2e4d]/15 border border-[#ff2e4d]/30 flex items-center justify-center shrink-0">
+            <i data-lucide="mail" class="w-6 h-6 text-[#ff2e4d]"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="text-xs text-gray-500 uppercase tracking-wider">Email</div>
+            <div class="font-display font-bold text-base truncate">arifhussain2381@gmail.com</div>
+          </div>
+          <i data-lucide="arrow-up-right" class="w-5 h-5 text-gray-500"></i>
+        </a>
+
+        <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
+          <div class="w-14 h-14 rounded-xl bg-[#ffb547]/15 border border-[#ffb547]/30 flex items-center justify-center shrink-0">
+            <i data-lucide="map-pin" class="w-6 h-6 text-[#ffb547]"></i>
+          </div>
+          <div class="flex-1">
+            <div class="text-xs text-gray-500 uppercase tracking-wider">Location</div>
+            <div class="font-display font-bold text-lg">DHA / Clifton, Karachi</div>
+            <div class="text-xs text-gray-500">Serving across Karachi</div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
+          <div class="w-14 h-14 rounded-xl bg-[#00e676]/15 border border-[#00e676]/30 flex items-center justify-center shrink-0">
+            <i data-lucide="clock" class="w-6 h-6 text-[#00e676]"></i>
+          </div>
+          <div class="flex-1">
+            <div class="text-xs text-gray-500 uppercase tracking-wider">Business Hours</div>
+            <div class="font-display font-bold text-lg flex items-center gap-2">
+              Open 24 Hours
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#00e676]/10 border border-[#00e676]/30 text-[#00e676] text-[10px] font-bold tracking-wider">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#00e676] live-dot"></span>
+                OPEN
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact form -->
+      <form id="contactForm" class="reveal reveal-delay-1 glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden corner-deco">
+        <h3 class="font-display font-bold text-xl mb-1">Send a quick message</h3>
+        <p class="text-gray-400 text-sm mb-6">Have a question? Drop us a message and we'll get back to you quickly.</p>
+        <div class="space-y-4">
+          <div>
+            <label for="cName" class="block text-sm font-medium text-gray-300 mb-2">Your Name</label>
+            <input type="text" id="cName" required placeholder="Full name" class="field w-full px-4 py-3 rounded-xl text-sm">
+          </div>
+          <div>
+            <label for="cPhone" class="block text-sm font-medium text-gray-300 mb-2">Phone / WhatsApp</label>
+            <input type="tel" id="cPhone" required placeholder="03XX XXXXXXX" class="field w-full px-4 py-3 rounded-xl text-sm">
+          </div>
+          <div>
+            <label for="cMsg" class="block text-sm font-medium text-gray-300 mb-2">Message</label>
+            <textarea id="cMsg" rows="4" required placeholder="Your message..." class="field w-full px-4 py-3 rounded-xl text-sm resize-none"></textarea>
+          </div>
+          <button type="submit" class="btn-primary w-full px-6 py-3.5 rounded-xl font-bold flex items-center justify-center gap-2">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            Send Message via WhatsApp
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer class="relative pt-16 pb-8 border-t border-white/5">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-5">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#ff2e4d] to-[#c8203a] flex items-center justify-center shadow-lg shadow-red-500/30 overflow-hidden">
+            <svg viewBox="0 0 48 48" class="w-7 h-7">
+              <line x1="24" y1="24" x2="24" y2="14" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="24" y1="24" x2="30" y2="24" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="24" cy="24" r="1.5" fill="#fff"/>
+              <text x="24" y="40" text-anchor="middle" font-family="Sora" font-size="4" font-weight="800" fill="#fff" letter-spacing="0.5">DELIVERY</text>
+              <g transform="translate(8, 12) scale(0.65)">
+                <path d="M 16 10 L 24 10 L 26 20 L 14 20 Z" fill="#fff" opacity="0.9"/>
+                <circle cx="20" cy="6" r="5" fill="#fff"/>
+                <path d="M 15 6 Q 20 1, 25 6 L 25 8 L 15 8 Z" fill="#ff2e4d"/>
+                <path d="M 8 24 L 16 24 L 18 20 M 16 24 L 24 24 L 28 20 L 32 24" stroke="#fff" stroke-width="1.5" fill="none"/>
+                <circle cx="10" cy="26" r="4" fill="none" stroke="#fff" stroke-width="1.5"/>
+                <circle cx="30" cy="26" r="4" fill="none" stroke="#fff" stroke-width="1.5"/>
+                <rect x="22" y="10" width="8" height="8" fill="#fff" stroke="#ff2e4d" stroke-width="0.5"/>
+              </g>
+              <circle cx="40" cy="10" r="2.5" fill="#00e676"/>
+              <circle cx="8" cy="40" r="2" fill="#00e676" opacity="0.7"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-lg">Arif Delivery Service</div>
+            <div class="text-[11px] text-gray-500 tracking-[0.18em] uppercase">Karachi • 24/7</div>
+          </div>
+        </div>
+        <p class="text-gray-400 text-sm leading-relaxed max-w-md">
+          Fast, reliable & available 24/7 across Karachi. Professional delivery for restaurants, home chefs, coffee shops, dessert shops, gift shops and business delivery needs.
+        </p>
+        <div class="mt-6 flex items-center gap-3">
+          <a href="https://wa.me/923007029197" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center hover:border-[#00e676]/50 hover:text-[#00e676] transition-colors">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+          </a>
+          <a href="tel:+923007029197" aria-label="Call" class="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center hover:border-[#ff2e4d]/50 hover:text-[#ff2e4d] transition-colors">
+            <i data-lucide="phone" class="w-5 h-5"></i>
+          </a>
+          <a href="mailto:arifhussain2381@gmail.com" aria-label="Email" class="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center hover:border-[#ff2e4d]/50 hover:text-[#ff2e4d] transition-colors">
+            <i data-lucide="mail" class="w-5 h-5"></i>
+          </a>
+          <a href="#" aria-label="Facebook" class="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center hover:border-[#ff2e4d]/50 hover:text-[#ff2e4d] transition-colors">
+            <i data-lucide="facebook" class="w-5 h-5"></i>
+          </a>
+          <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center hover:border-[#ff2e4d]/50 hover:text-[#ff2e4d] transition-colors">
+            <i data-lucide="instagram" class="w-5 h-5"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="md:col-span-3">
+        <h4 class="font-display font-bold text-sm uppercase tracking-wider text-gray-300 mb-4">Quick Links</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="#home" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+          <li><a href="#services" class="text-gray-400 hover:text-white transition-colors">Services</a></li>
+          <li><a href="#about" class="text-gray-400 hover:text-white transition-colors">About</a></li>
+          <li><a href="#how" class="text-gray-400 hover:text-white transition-colors">How It Works</a></li>
+          <li><a href="#contact" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-4">
+        <h4 class="font-display font-bold text-sm uppercase tracking-wider text-gray-300 mb-4">Contact</h4>
+        <ul class="space-y-3 text-sm">
+          <li class="flex items-start gap-3">
+            <i data-lucide="phone" class="w-4 h-4 text-[#ff2e4d] mt-0.5 shrink-0"></i>
+            <a href="tel:+923007029197" class="text-gray-400 hover:text-white transition-colors">+92 300 7029197</a>
+          </li>
+          <li class="flex items-start gap-3">
+            <i data-lucide="mail" class="w-4 h-4 text-[#ff2e4d] mt-0.5 shrink-0"></i>
+            <a href="mailto:arifhussain2381@gmail.com" class="text-gray-400 hover:text-white transition-colors break-all">arifhussain2381@gmail.com</a>
+          </li>
+          <li class="flex items-start gap-3">
+            <i data-lucide="map-pin" class="w-4 h-4 text-[#ff2e4d] mt-0.5 shrink-0"></i>
+            <span class="text-gray-400">DHA / Clifton, Karachi</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <i data-lucide="clock" class="w-4 h-4 text-[#00e676] mt-0.5 shrink-0"></i>
+            <span class="text-gray-400">Open 24 Hours • Available 24/7</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-white/5 flex flex-col sm:flex-row gap-3 items-center justify-between text-xs text-gray-500">
+      <div>© <span id="year"></span> Arif Delivery Service. All rights reserved.</div>
+      <div class="flex items-center gap-2">
+        <span>Crafted with</span>
+        <i data-lucide="heart" class="w-3 h-3 text-[#ff2e4d] fill-[#ff2e4d]"></i>
+        <span>for Karachi</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ====== FLOATING WHATSAPP ====== -->
+<a href="https://wa.me/923007029197" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="float-wa w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center text-white">
+  <i data-lucide="message-circle" class="w-7 h-7 sm:w-8 sm:h-8"></i>
+</a>
+
+<!-- ====== TOAST ====== -->
+<div id="toast" class="toast fixed bottom-24 left-1/2 -translate-x-1/2 z-[80] px-5 py-3 rounded-xl bg-[#0c0c14] border border-[#00e676]/40 shadow-2xl flex items-center gap-3 text-sm">
+  <div class="w-8 h-8 rounded-full bg-[#00e676]/15 border border-[#00e676]/30 flex items-center justify-center">
+    <i data-lucide="check" class="w-4 h-4 text-[#00e676]"></i>
+  </div>
+  <span>Redirecting to WhatsApp...</span>
+</div>
+
+<script>
+  // Initialize Lucide icons
+  lucide.createIcons();
+
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ===== Navbar hide/show on scroll =====
+  let lastScroll = 0;
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    const cur = window.scrollY;
+    if (cur > lastScroll && cur > 200) {
+      navbar.style.transform = 'translateY(-100%)';
+    } else {
+      navbar.style.transform = 'translateY(0)';
+    }
+    lastScroll = cur;
+  });
+
+  // ===== Mobile menu =====
+  const menuBtn = document.getElementById('menuBtn');
+  const closeMenu = document.getElementById('closeMenu');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const menuBackdrop = document.getElementById('menuBackdrop');
+
+  function openMobileMenu() {
+    mobileMenu.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMobileMenu() {
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  menuBtn.addEventListener('click', openMobileMenu);
+  closeMenu.addEventListener('click', closeMobileMenu);
+  menuBackdrop.addEventListener('click', closeMobileMenu);
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', closeMobileMenu);
+  });
+
+  // ===== Scroll reveal =====
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach(el => io.observe(el));
+
+  // ===== Counters =====
+  const counters = document.querySelectorAll('.counter');
+  const counterIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.target, 10);
+        const suffix = el.dataset.suffix || '';
+        const duration = 1800;
+        const start = performance.now();
+        function tick(now) {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * eased) + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        counterIO.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterIO.observe(c));
+
+  // ===== Zone price count-up =====
+  const zonePrices = document.querySelectorAll('.zone-price');
+  const zoneIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.target, 10);
+        const duration = 1500;
+        const start = performance.now();
+        function tick(now) {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * eased);
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        zoneIO.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  zonePrices.forEach(p => zoneIO.observe(p));
+
+  // ===== Zone card expand/collapse =====
+  document.querySelectorAll('.toggle-areas').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.zone-card');
+      card.classList.toggle('expanded');
+    });
+  });
+
+  // ===== Animated zone bike =====
+  const zoneBike = document.getElementById('zoneBike');
+  const zonesSection = document.getElementById('zones');
+  let zoneBikeAnimating = false;
+  
+  const zoneBikeIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !zoneBikeAnimating) {
+        zoneBikeAnimating = true;
+        animateZoneBike();
+      }
+    });
+  }, { threshold: 0.3 });
+  zoneBikeIO.observe(zonesSection);
+
+  function animateZoneBike() {
+    let start = null;
+    const duration = 4000;
+    const containerWidth = zonesSection.offsetWidth - 100; // Account for icon width
+    
+    function step(timestamp) {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const eased = progress < 0.5 
+        ? 2 * progress * progress 
+        : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+      
+      // Curve the path slightly
+      const x = eased * containerWidth;
+      const y = Math.sin(eased * Math.PI) * -15;
+      zoneBike.style.left = `${x}px`;
+      zoneBike.style.transform = `translateY(${y}px)`;
+      
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        // Restart after pause
+        setTimeout(() => {
+          start = null;
+          requestAnimationFrame(step);
+        }, 1500);
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  // ===== Service card mouse glow =====
+  document.querySelectorAll('.service-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    });
+  });
+
+  // ===== Toast =====
+  const toast = document.getElementById('toast');
+  function showToast() {
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+
+  // ===== Booking form -> WhatsApp =====
+  const bookingForm = document.getElementById('bookingForm');
+  bookingForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const pickup = document.getElementById('pickupLoc').value.trim();
+    const drop = document.getElementById('dropLoc').value.trim();
+    const service = document.getElementById('serviceType').value;
+    const time = document.getElementById('pickupTime').value;
+    const details = document.getElementById('details').value.trim();
+
+    const msg = `*New Delivery Request*%0A%0A` +
+      `*Name:* ${encodeURIComponent(name)}%0A` +
+      `*Phone:* ${encodeURIComponent(phone)}%0A` +
+      `*Service:* ${encodeURIComponent(service)}%0A` +
+      `*Pickup:* ${encodeURIComponent(pickup)}%0A` +
+      `*Drop-off:* ${encodeURIComponent(drop)}%0A` +
+      `*Preferred Time:* ${encodeURIComponent(time)}%0A` +
+      `*Details:* ${encodeURIComponent(details)}`;
+    
+    showToast();
+    setTimeout(() => {
+      window.open(`https://wa.me/923007029197?text=${msg}`, '_blank');
+      bookingForm.reset();
+    }, 800);
+  });
+
+  // ===== Contact form -> WhatsApp =====
+  const contactForm = document.getElementById('contactForm');
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('cName').value.trim();
+    const phone = document.getElementById('cPhone').value.trim();
+    const msg = document.getElementById('cMsg').value.trim();
+
+    const text = `*New Message*%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Message:* ${encodeURIComponent(msg)}`;
+    showToast();
+    setTimeout(() => {
+      window.open(`https://wa.me/923007029197?text=${text}`, '_blank');
+      contactForm.reset();
+    }, 800);
+  });
+
+  // ===== Smooth scroll for anchor links (offset for navbar) =====
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = 80;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
